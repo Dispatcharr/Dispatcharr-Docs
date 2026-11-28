@@ -54,7 +54,7 @@ Crea tu cuenta de usuario ingresando un nombre de usuario y una contraseña que 
 
 ### Creando tu primer canal (channel)
 
-- Ve a la pantalla principal de Channels en la barra de navegación. 
+- Abre **Channels** (Canales) en la barra de navegación.
 - Si se agregó y escaneó correctamente alguna lista M3U, deberías ver una lista de transmisiones (streams) en el lado derecho de la página, bajo "Streams"..  
 - Busca una transmisión (stream) en la lista, o utiliza el buscador escribiendo en el encabezado de la columna "Name". 
 - Haz clic en el botón <i data-lucide="square-plus" style="color: LimeGreen; width: 18px;"></i> "Create New Channel" para agregar la transmisión (stream) a un canal nuevo.  
@@ -86,7 +86,7 @@ Crea tu cuenta de usuario ingresando un nombre de usuario y una contraseña que 
 !!! note "Nota"
     Si lo agregas como M3U, deja el límite de transmisiones simultáneas en "0", ya que los límites de reproducción serán manejados por Dispatcharr..  
 ##### Agregar lista de programación
-- Para agregar datos de guía de programación desde Dispatcharr, navega a la página "Channels" en Dispatcharr, luego haz clic en el botón EPG en la parte superior de la página y copia la URL proporcionada.
+- Para agregar datos de guía de programación desde Dispatcharr, navega a la página "Channels" en Dispatcharr, luego haz clic en el botón **EPG** en la parte superior de la página y copia la URL proporcionada.
 ??? info "Captura de pantalla"
     ![Find EPG URL](assets/find_epg_url.png)
 - En la página de configuración de Live TV en Jellyfin, haz clic en el botón ‘+’ junto a "TV Guide Data Providers".

@@ -53,6 +53,39 @@ plugins:
         - locale: es
           name: Español
           build: true
+          nav_translations:
+            "Home": "Inicio"
+            "Setup": "Configuración inicial"
+            "Installation": "Instalación"
+            "Getting Started": "Primeros pasos"
+            "Migrations": "Migraciones"
+            "User Guide": "Guía de usuario"
+            "Channels": "Canales (Channels)"
+            "VODs": "Video bajo demanda (VODs)"
+            "M3U & EPG Manager": "Gestor de M3U y EPG (M3U & EPG Manager)"
+            "TV Guide": "Guía de TV (TV Guide)"
+            "Stats": "Estadísticas (Stats)"
+            "System": "Sistema (System)"
+            "Notifications": "Notificaciones (Notifications)"
+            "Advanced": "Avanzado"
+            "Hardware Acceleration": "Aceleración por hardware"
+            "Process Priority": "Prioridad de los procesos"
+            "Reverse Proxies": "Proxies inversos"
+            "Connection Security": "Seguridad de las conexiones"
+            "FAQ/Troubleshooting": "Preguntas frecuentes y solución de problemas"
+            "Overview": "Descripción general"
+            "Development": "Desarrollo"
+            "Quick start": "Inicio rápido"
+            "Manifest & capabilities": "Manifiesto y capacidades"
+            "Settings fields": "Campos de configuración"
+            "Runtime & events": "Ejecución y eventos"
+            "Storage & lifecycle": "Almacenamiento y ciclo de vida"
+            "Persistent services": "Servicios persistentes"
+            "APIs & integration": "API e integración"
+            "Migrate a plugin": "Migrar un plugin"
+            "Test & package": "Pruebas y empaquetado"
+            "Publishing": "Publicación"
+            "Join Discord": "Únete a Discord"
         - locale: pt
           name: Português (BR)
           build: true
