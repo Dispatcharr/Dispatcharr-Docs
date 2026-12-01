@@ -1,6 +1,7 @@
 Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
 
 ## Cuentas M3U
+* <i data-lucide="funnel" style="color: white; width: 18px;"></i> Filtra por tipo de cuenta (M3U o XC)
 * Server Groups - Haz clic en este botón para abrir el administrador de Server Groups, crear, renombrar y eliminar grupos, y ver cuántas cuentas pertenecen a cada uno
 
 !!! info "¿Qué son los server groups?"
@@ -9,6 +10,24 @@ Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
     * Dos cuentas M3U de Dispatcharr que comparten el mismo proveedor y credenciales
         * **Standard M3U account** — Usa una playlist M3U modificada (se pueden encontrar en línea plantillas M3U curadas por terceros para varios proveedores) para Live TV
         * **Xtream Codes (XC) account** — Para VOD y grupos de canales que no están disponibles (o no son prácticos) mediante la ruta M3U
+
+    ### Comparación entre grupos de servidores y [perfiles M3U](#m3u-profiles)
+    ```mermaid
+        flowchart TB
+        subgraph D["<br> <br> Dispatcharr"]
+                MP[/"`**Perfil M3U**`"\]
+                SG[\"`**Grupo de servidores**`"/]
+        end
+            PRA(["`**Proveedor A**`"]) --> a1["Cuenta 1<br>Tipo: XC<br>1 conexión"] & a2["Cuenta 2<br>Tipo: XC<br>1 conexión"] & a3["Cuenta 3<br>Tipo: XC<br>2 conexiones"]
+            a1 --> MP
+            a2 --> MP
+            a3 --> MP
+            PRA2[["`**Proveedor B**`"]] --> a4["Cuenta 1<br>Tipo: XC<br>1 conexión"] & a5["Cuenta 1<br>Tipo: M3U<br>1 conexión"]
+            a4 --> SG
+            a5 --> SG
+            SG -- 1 conexión --> PL(("Reproductores"))
+            MP -- 4 conexiones --> PL
+    ```
 
 * "<i data-lucide="square-plus" style="color: White; width: 18px;"></i> Add M3U" - Haz clic en este botón para agregar nuevas cuentas M3U
     * Name - Un nombre para tu cuenta M3U
@@ -27,9 +46,10 @@ Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
         * Open Cron Builder: Abre el constructor interactivo amigable de expresiones cron, con botones predefinidos y editores de campos personalizados
     * Stale Stream Retention (days) - Los streams (y Groups) que no se hayan visto durante esta cantidad de días se eliminarán. Para eliminación inmediata, usa 0
     * VOD Priority - Prioridad para la selección de proveedor VOD (números más altos = mayor prioridad). Se usa cuando varios proveedores ofrecen el mismo contenido.
+    * Hash Key Override - Permite reemplazar la [clave hash de streams](system.md#stream-settings) predeterminada del sistema para esta cuenta
     * Is Active - Activa o desactiva si esta cuenta está activa
     !!! note "Nota"
-        Los M3U pueden agregarse automáticamente a Dispatcharr agregando archivo(s) M3U en la carpeta `/data/m3us` si `Auto-Import Mapped Files` está habilitado en Settings > Stream Settings
+        Los M3U pueden agregarse automáticamente a Dispatcharr agregando archivo(s) M3U en la carpeta `/data/m3us` si `Auto-Import Mapped Files` está habilitado en Settings > System Settings
 * Puedes hacer clic en los encabezados de columna para cambiar el orden de clasificación de las cuentas M3U existentes
 * Actions column
     * Ícono de edición <i data-lucide="square-pen" style="color: gold; width: 18px;"></i> para editar la cuenta M3U asociada
@@ -46,29 +66,38 @@ Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
                 Ten en cuenta que este es un filtro de *streams*, por lo que seguirás viendo los grupos/categorías del M3U. Sin embargo, los streams excluidos no aparecerán en la tabla de streams
 
         * Botón "Groups" - Abre el Group Manager
-            * Automatically enable new groups discovered on future scans - Cuando está deshabilitado, los grupos nuevos de la fuente M3U se crearán pero quedarán deshabilitados por defecto. Puedes habilitarlos manualmente más adelante
-            * Filtra los grupos visibles con el cuadro de búsqueda en la parte superior del group manager, o haz clic en los botones de la derecha para filtrar por grupos Enabled o Disabled
-            * Ignora streams de grupos deseleccionándolos
-            * Auto Channel Sync (solo para grupos Live): Cuando está habilitado, se crearán automáticamente canales para todos los streams del grupo durante las actualizaciones M3U, y se eliminarán cuando los streams ya no estén presentes.
-                * Channel Numbering Mode
-                    * **Fixed Start Number**  (default): Comienza en un número especificado e incrementa secuencialmente
-                    * **Use Provider Number**: Usa números de canal de la fuente M3U (tvg-chno), con fallback configurable si falta el número del proveedor
-                    * **Next Available**: Asigna automáticamente desde 1, omitiendo todos los números de canal usados
-                * Start Channel #: Define un número de canal inicial para cada grupo para organizar tus canales.
-                * Advanced options:
-                    * Name Transforms
-                        * Channel Name Find & Replace (Regex): Busca y reemplaza para renombrar tus canales. Por defecto, el nombre del canal coincidirá con el nombre del stream
-                        * Include/Exclude if name matches (Regex): Solo crea canales desde streams que coincidan con tus criterios de filtro
-                    * EPG & Logo
-                        * EPG source: Fuerza una fuente EPG específica. Por defecto, si se deja en blanco, se hace auto-match por tvg-id
-                        * Custom Logo: Proporciona un logo personalizado o déjalo en blanco para usar el logo del stream
-                    * Channel assignment
-                        * Override Channel Group: Envía los canales creados automáticamente a un grupo diferente al de su fuente
-                        * Channel Profiles: Limita los canales creados automáticamente a channel profiles específicos (por defecto todos cuando está en blanco)
-                        * Stream Profile: Aplica un stream profile específico a todos los canales creados por este grupo
-                        * Channel Sort Order: Ordena los canales dentro del grupo antes de asignar números de canal
-                    * Compact numbering: Los números de canal cambian al ocultar/mostrar. Fija un número con un override de número de canal
-                    
+            * TV en vivo (Live)
+                * Automatically enable new groups discovered on future scans - Cuando está deshabilitado, los grupos nuevos de la fuente M3U se crearán pero quedarán deshabilitados por defecto. Puedes habilitarlos manualmente más adelante
+                * Filtra los grupos visibles con el cuadro de búsqueda en la parte superior del group manager, o haz clic en los botones de la derecha para filtrar por grupos Enabled o Disabled
+                * Ignora streams de grupos deseleccionándolos
+                * Auto Channel Sync (solo para grupos Live): Cuando está habilitado, se crearán automáticamente canales para todos los streams del grupo durante las actualizaciones M3U, y se eliminarán cuando los streams ya no estén presentes.
+                    * Channel Numbering Mode
+                        * **Fixed Start Number**  (default): Comienza en un número especificado e incrementa secuencialmente
+                        * **Use Provider Number**: Usa números de canal de la fuente M3U (tvg-chno), con una alternativa configurable si falta el número del proveedor
+                        * **Next Available**: Asigna automáticamente desde 1, omitiendo todos los números de canal usados
+                    * Start Channel #: Define un número de canal inicial para cada grupo para organizar tus canales.
+                    * Advanced options:
+                        * Name Transforms
+                            * Channel Name Find & Replace (Regex): Busca y reemplaza para renombrar tus canales. Por defecto, el nombre del canal coincidirá con el nombre del stream
+                            * Include/Exclude if name matches (Regex): Solo crea canales desde streams que coincidan con tus criterios de filtro
+                        * EPG & Logo
+                            * EPG source: Fuerza una fuente EPG específica. Por defecto, si se deja en blanco, se hace auto-match por tvg-id
+                            * Custom Logo: Proporciona un logo personalizado o déjalo en blanco para usar el logo del stream
+                        * Channel assignment
+                            * Override Channel Group: Envía los canales creados automáticamente a un grupo diferente al de su fuente
+                            * Channel Profiles: Limita los canales creados automáticamente a channel profiles específicos (por defecto todos cuando está en blanco)
+                            * Stream Profile: Aplica un stream profile específico a todos los canales creados por este grupo
+                            * Channel Sort Order: Ordena los canales dentro del grupo antes de asignar números de canal
+                        * Compact numbering: Los números de canal cambian al ocultar/mostrar. Fija un número con un override de número de canal
+            * VOD - Películas
+                * Automatically enable new groups discovered on future scans - Si desactivas esta opción, los grupos nuevos de la fuente M3U quedarán deshabilitados. Puedes habilitarlos manualmente más adelante
+                * Usa el cuadro de búsqueda para filtrar por nombre o los botones de la derecha para mostrar solo los grupos habilitados o deshabilitados
+                * En cada grupo habilitado, puedes indicar un código de idioma ISO 639-1 de dos letras y una calidad (4K, 1080p, 720p, 480p o SD)
+            * VOD - Series
+                * Automatically enable new groups discovered on future scans - Si desactivas esta opción, los grupos nuevos de la fuente M3U quedarán deshabilitados. Puedes habilitarlos manualmente más adelante
+                * Usa el cuadro de búsqueda para filtrar por nombre o los botones de la derecha para mostrar solo los grupos habilitados o deshabilitados
+                * En cada grupo habilitado, puedes indicar un código de idioma ISO 639-1 de dos letras y una calidad (4K, 1080p, 720p, 480p o SD)
+
         * Botón "Profiles" - Permite agregar un segundo conjunto de credenciales para el mismo proveedor. <span id="m3u-profiles"></span> [<i data-lucide="link" style="color: Grey; width: 18px;"></i>](#m3u-profiles)
         !!! info "Información"
             Supongamos que tienes 3 cuentas que quieres agregar a Dispatcharr: 2 de Provider-A y 1 de Provider-B. En lugar de agregar tres cuentas M3U separadas, puedes agregar Provider-A una vez y configurar un perfil para usar el username y password de cada cuenta de Provider-A dentro de la misma cuenta M3U.
@@ -95,10 +124,11 @@ Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
     * Ícono de actualización <i data-lucide="refresh-cw" style="color: RoyalBlue; width: 18px;"></i> para actualizar manualmente la cuenta M3U asociada
     
 ## EPGs
+* <i data-lucide="funnel" style="color: white; width: 18px;"></i> Filtra por tipo de EPG
 * "<i data-lucide="square-plus" style="color: White; width: 18px;"></i> Add EPG" - Haz clic en este botón para agregar una nueva EPG
     * Standard EPG Source - Para agregar una fuente EPG XMLTV estándar
         * Name - Un nombre para tu EPG
-        * URL - La URL de tu EPG (puede ser xml o xml comprimido como .gz o .zip)
+        * URL - La URL de tu EPG (puede ser XML o XML comprimido como `.gz`, `.zip` o `.xz`)
         * Source Type - Elige XMLTV o Schedules Direct según el formato de tu proveedor EPG
         * Refresh Interval (hours) - Cada cuánto (en número de horas) se actualiza la EPG
             * Use cron schedule: Haz clic para cambiar a la opción `Cron Expression`
@@ -107,7 +137,7 @@ Desde esta página puedes agregar y mantener tus cuentas M3U y EPGs
             * Open Cron Builder: Abre el constructor interactivo amigable de expresiones cron, con botones predefinidos y editores de campos personalizados
         * Priority - Prioridad para coincidencia de EPG (números más altos = mayor prioridad). Se usa cuando varias fuentes EPG tienen entradas coincidentes para un canal.
         !!! note "Nota"
-            Las EPGs pueden agregarse automáticamente a Dispatcharr agregando archivo(s) EPG en la carpeta `/data/epgs` si `Auto-Import Mapped Files` está habilitado en Settings > Stream Settings ((el tipo de archivo debe ser xml o xml comprimido como .gz o .zip))
+            Las EPGs pueden agregarse automáticamente a Dispatcharr agregando archivo(s) EPG en la carpeta `/data/epgs` si `Auto-Import Mapped Files` está habilitado en Settings > System Settings ((el tipo de archivo debe ser xml o xml comprimido como .gz o .zip))
     * Dummy EPG Source - Para agregar una dummy EPG personalizada
         * Name - Un nombre para tu dummy EPG personalizada
         * Pattern configuration

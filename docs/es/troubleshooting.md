@@ -9,19 +9,19 @@ search:
 
 ---
 
-## Pueden implementar X nueva función?
-* Revisa las solicitudes de funciones existentes en nuestro [discord](https://discord.gg/Sp45V5BcxU) or [github](https://github.com/Dispatcharr/Dispatcharr/issues). Si no ha sido solicitada, siéntete libre de solicitarla.. 
+## ¿Implementarán una función nueva?
+El equipo de Dispatcharr pide que envíes las solicitudes de funciones y los reportes de errores al registro de incidencias de GitHub. [Consulta las solicitudes abiertas](https://github.com/Dispatcharr/Dispatcharr/issues?q=is%3Aissue%20state%3Aopen%20type%3AFeature). Si la función aún no se ha solicitado, [envía una solicitud nueva](https://github.com/Dispatcharr/Dispatcharr/issues/new?template=feature_request.yml).
 
 ---
 
 ## ¿Dispatcharr soporta aceleración por hardware?
-* Puedes usar aceleración por hardware con perfiles de transmisión (streaming) personalizados en ffmpeg. Esto requerirá [mapear tu hardware](/Dispatcharr-Docs/advanced/#mapping-hardware) al contenedor y configurar un [custom ffmpeg stream profile](/Dispatcharr-Docs/advanced/#custom-stream-profiles).
+* Puedes usar aceleración por hardware con perfiles de transmisión (streaming) personalizados en ffmpeg. Esto requerirá [mapear tu hardware](hardware-acceleration.md#mapping-hardware) al contenedor y configurar un [custom ffmpeg stream profile](hardware-acceleration.md#custom-stream-profiles).
 
 ---
 
 ## Plex no muestra los Logos
 * Plex no soporta logos en caché. Agrega `?cachedlogos=false` al final de la URL de tu EPG para evitar el almacenamiento en caché de logos.
-  *  Si subiste tus propios logos en Dispatcharr y quieres que Plex los muestre, solo aparecerán si se sirven a través de HTTPS, lo cual requiere tener configurado un [reverse proxy](/Dispatcharr-Docs/advanced/#reverse-proxies).
+  *  Si subiste tus propios logos en Dispatcharr y quieres que Plex los muestre, solo aparecerán si se sirven a través de HTTPS, lo cual requiere tener configurado un [reverse proxy](reverse-proxies.md).
 
 ---
 
@@ -67,8 +67,8 @@ Consulta [Backup & Restore](/Dispatcharr-Docs/system/#backup-restore)
 
 --- 
 
-## ¿Cómo puedo proteger con contraseña mi M3U para compartirlo por internet??
-1. Configura tu reverse proxy como se muestra en la [documentación](/Dispatcharr-Docs/advanced/#reverse-proxies)
+## ¿Cómo puedo proteger con contraseña mi M3U para compartirlo por Internet?
+1. Configura tu reverse proxy como se muestra en la [documentación](reverse-proxies.md)
 2. En Dispatcharr, ve a Settings > [Network Access](/Dispatcharr-Docs/system/#network-access), y restringe M3U / EPG Endpoints únicamente a tu red local (ejemplo: 192.168.1.0/24)
 3. Crea un usuario con XC password en la página [Users](/Dispatcharr-Docs/system/#users) si aún no lo has hecho
 4. Usa el siguiente formato de enlace M3U para compartir con tus usuarios: `https://hostname/get.php?username=XCUSERNAME&password=XCPASSWORD`

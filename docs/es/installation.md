@@ -145,7 +145,7 @@ Instala Docker siguiendo las instrucciones oficiales, como las de [Ubuntu](https
 
 ---
 
-## Despliegue modular
+## Despliegue modular <span id="modular-deployment"></span>
 
 Por defecto, Dispatcharr se ejecuta en modo all-in-one (AIO) con Redis y PostgreSQL incluidos dentro de un solo contenedor. El despliegue modular separa estos servicios en contenedores individuales, lo que te da control sobre las versiones de la base de datos, la asignación de recursos y la seguridad de la conexión.
 
@@ -168,14 +168,21 @@ Por defecto, Dispatcharr se ejecuta en modo all-in-one (AIO) con Redis y Postgre
 
 ### Configuración TLS
 
-Los despliegues modulares admiten cifrado TLS para las conexiones entre Dispatcharr y servicios externos de Redis/PostgreSQL. Consulta [Connection Security](/Dispatcharr-Docs/advanced/#connection-security) en la sección Advanced para obtener detalles de configuración.
+Los despliegues modulares admiten cifrado TLS para las conexiones entre Dispatcharr y servicios externos de Redis/PostgreSQL. Consulta [Seguridad de las conexiones](connection-security.md) en la sección Avanzado para obtener detalles de configuración.
 
 ---
 
-## Acceso a Dispatcharr
+## Acceso a Dispatcharr <span id="accessing-dispatcharr"></span>
 
 Abre tu navegador web y navega a:
 
 [http://localhost:9191](http://localhost:9191/)
 
 Reemplaza `localhost` por la dirección IP de tu servidor si accedes de forma remota.
+
+!!! note "¿Usas otro puerto en el host? Ajusta `DISPATCHARR_PORT`"
+    Si cambias el puerto del host (el lado izquierdo de `ports:` en el archivo de Compose) de `9191:9191` a una asignación como `80:9191` o `8080:9191` y no usas un [proxy inverso](reverse-proxies.md) delante de Dispatcharr, usa el mismo puerto en ambos lados y establece `DISPATCHARR_PORT` con ese valor (por ejemplo, `8080:8080` con `DISPATCHARR_PORT=8080`).
+
+    Sin un proxy inverso, Dispatcharr usa su puerto interno para generar URLs. Por defecto es `9191`, salvo que lo cambies con `DISPATCHARR_PORT`. Ese puerto se incluye en las URLs de logos de canales, endpoints de M3U y XMLTV, pósteres de VOD y enlaces de catch-up. Si los puertos del host y del contenedor son distintos, los enlaces pueden apuntar a un puerto inaccesible desde fuera del contenedor y fallar sin aviso.
+
+    Si usas un proxy inverso, este reenvía el host y el puerto reales, por lo que puedes omitir `DISPATCHARR_PORT`.

@@ -1,8 +1,9 @@
-Desde la página de canales puedes crear y administrar todos los canales, streams y enlaces externos agregados.
+En **Channels** (Canales) puedes crear y administrar todos los canales, streams y enlaces externos agregados.
 
 ## Canales
-* Elige el "Channel Profile" haciendo clic en el menú desplegable debajo del encabezado Channels. El perfil predeterminado es "All"
+* Elige un **Channel Profile** (perfil de canales) en el menú desplegable debajo del encabezado **Channels**. El perfil predeterminado es "All"
     * Crea un nuevo Channel Profile haciendo clic en el ícono <i data-lucide="square-plus" style="color: LimeGreen; width: 18px;"></i> junto al menú desplegable
+        * Start empty - Marca esta casilla para empezar con todos los canales deseleccionados. De forma predeterminada, los perfiles nuevos incluyen todos los canales
     * Los Channel Profiles pueden usarse para crear subconjuntos de tu lista de Channels. Cada perfil tendrá su propio enlace HDHR, M3U y EPG generado. Al crear usuarios XC, puedes seleccionar a qué Channel Profiles tiene acceso cada usuario
     * Para quitar canales de un Channel Profile, haz clic en el ícono de alternancia correspondiente en la columna <i data-lucide="scan-eye" style="color: white; width: 18px;"></i> para desactivarlo
         * Para alternar en lote, usa las casillas de canales para seleccionar varios canales y luego haz clic en el ícono de alternancia
@@ -18,7 +19,7 @@ Desde la página de canales puedes crear y administrar todos los canales, stream
     * Hidden Only - Marca la casilla para mostrar solo canales ocultos
     * Show All - Marca la casilla para mostrar todos los canales
 * Busca nombres de canales haciendo clic en el encabezado de la columna "Name"
-* Filtra por EPG haciendo clic en el encabezado de la columna "EPG"
+* Filtra por EPG haciendo clic en el encabezado de la columna **EPG**
 * Busca por grupo de canal haciendo clic en el encabezado de la columna "Group"
 * Edita un canal haciendo clic en el ícono correspondiente <i data-lucide="square-pen" style="color: gold; width: 18px;"></i> "Edit Channel" en la columna "Actions"
     * Channel Name - Edita el nombre de tu canal
@@ -30,10 +31,11 @@ Desde la página de canales puedes crear y administrar todos los canales, stream
     * EPG - Haz clic en el cuadro para elegir manualmente una entrada de EPG, haz clic en "Use Dummy" para asignar una entrada EPG ficticia, o haz clic en "Auto Match" para intentar una coincidencia automática de EPG
     * Stream Profile - Haz clic aquí si quieres usar algo distinto al stream profile predeterminado para este canal
     * User Level Access - Define qué tipos de usuario pueden acceder a este canal mediante la salida Xtream Codes
+    * Radio - Marca el canal como radio (solo audio) en las salidas M3U y XC
     * Mature Content - Alterna si un canal se debe marcar como contenido para adultos. El contenido para adultos puede ocultarse a usuarios no administradores mediante la opción "Hide Mature Content" en [configuración de usuarios](/Dispatcharr-Docs/system/#users)
     * Hidden - Alterna si se debe excluir un canal de todas las salidas (HDHR, M3U, EPG, XC) sin eliminarlo
 * Elimina un canal haciendo clic en el ícono correspondiente <i data-lucide="square-minus" style="color: red; width: 18px;"></i> "Delete channel" en la columna "Actions"
-* Previsualiza (reproduce) un canal haciendo clic en el ícono correspondiente <i data-lucide="circle-play" style="color: Limegreen; width: 18px;"></i> "Preview channel" en la columna "Actions"
+* Para previsualizar un canal, haz clic en el ícono <i data-lucide="circle-play" style="color: Limegreen; width: 18px;"></i> "Preview channel" en la columna "Actions"
 * Activa las casillas de canales para usar los botones de edición masiva sobre la cuadrícula en los canales seleccionados, o para agregar streams a canales
     * "<i data-lucide="square-pen" style="color: white; width: 18px;"></i> Edit" para editar canales en lote <span id="bulk-editor"></span> [<i data-lucide="link" style="color: Grey; width: 18px;"></i>](#bulk-editor)
         * Channel Name - Buscar y reemplazar (compatible con regex) dentro del nombre del canal en todos los canales seleccionados
@@ -74,7 +76,7 @@ Desde la página de canales puedes crear y administrar todos los canales, stream
 ## Streams
 * Crea un nuevo canal haciendo clic en el ícono correspondiente <i data-lucide="square-plus" style="color: LimeGreen; width: 18px;"></i> "Create New Channel" en la columna "Actions"
 * Agrega un stream a un canal existente haciendo clic en el botón correspondiente <i data-lucide="list-plus" style="color: RoyalBlue; width: 18px;"></i> "Add to Channel" en la columna "Actions"
-* Previsualiza (reproduce) un stream haciendo clic en el ícono correspondiente <i data-lucide="ellipsis-vertical" style="color: LightSkyBlue; width: 18px;"></i> en la columna "Actions", y luego presiona "Preview Stream"
+* Previsualiza (reproduce) un stream haciendo clic en el ícono correspondiente <i data-lucide="ellipsis-vertical" style="color: LightSkyBlue; width: 18px;"></i> en la columna "Actions", y luego selecciona **Preview Stream** (previsualizar el stream)
 * Activa las casillas de streams para usar los botones de edición masiva sobre la cuadrícula en los streams seleccionados
     * "<i data-lucide="square-plus" style="color: White; width: 18px;"></i> Create Channels" para crear un canal nuevo por cada stream seleccionado
     * "<i data-lucide="square-minus" style="color: white; width: 18px;"></i> Delete" para eliminar los stream(s) seleccionados
@@ -87,7 +89,7 @@ Desde la página de canales puedes crear y administrar todos los canales, stream
     * Group (haz clic en el encabezado de la columna para buscar)
     * M3U (haz clic en el encabezado de la columna para buscar)
     * TVG-ID (haz clic en el encabezado de la columna para buscar)
-    * Stats (pasa el cursor para ver estadísticas adicionales)
+    * **Stats** (pasa el cursor para ver estadísticas adicionales)
 
 ## Enlaces
 La sección "Links" tiene botones para ver y copiar los enlaces externos que necesita un cliente
