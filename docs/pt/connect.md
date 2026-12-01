@@ -1,4 +1,4 @@
-## Conexões
+## Connect
 Na página de Conexões você pode criar e gerenciar webhooks orientados a eventos e execução de scripts
 
 Clique em <i data-lucide="square-plus" style="color: White; width: 18px;"></i> New Connection para criar um novo webhook ou execução de script orientada a eventos

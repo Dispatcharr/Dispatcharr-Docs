@@ -3,6 +3,7 @@ Na página de canais você pode criar e gerenciar todos os canais adicionados, s
 ## Channels	
 * Escolha o "Channel Profile" clicando no menu suspenso sob o cabeçalho Channels. O perfil padrão é "All"
     * Crie um novo Channel Profile clicando no ícone <i data-lucide="square-plus" style="color: LimeGreen; width: 18px;"></i> ao lado do menu suspenso
+        * Start empty - Marque esta caixa para começar com todos os canais desmarcados. Por padrão, novos perfis incluem todos os canais
     * Channel Profiles podem ser usados para criar subconjuntos da sua lista de canais. Cada perfil terá seu próprio link HDHR, M3U e EPG gerado. Ao criar usuários XC, você pode selecionar quais Channel Profiles cada usuário tem acesso
     * Para remover canais de um Channel Profile, clique no ícone de toggle correspondente na coluna <i data-lucide="scan-eye" style="color: white; width: 18px;"></i> para desativá-lo
         * Para toggle em massa, use as caixas de seleção dos canais para selecionar múltiplos canais, depois clique no ícone de toggle
@@ -30,6 +31,7 @@ Na página de canais você pode criar e gerenciar todos os canais adicionados, s
     * EPG - Clique na caixa para escolher manualmente uma entrada de EPG, clique em "Use Dummy" para atribuir uma entrada de EPG fictícia, ou clique em "Auto Match" para tentar o auto-match de EPG
     * Stream Profile - Clique aqui se quiser usar algo diferente do perfil de stream padrão para este canal
     * User Level Access - Defina quais tipos de usuário podem acessar este canal via saída Xtream Codes
+    * Radio - Alterne para definir um canal como Rádio (somente áudio) na saída M3U/XC
     * Mature Content - Alterne para definir um canal como conteúdo adulto. Conteúdo adulto pode ser ocultado de usuários não-administradores via toggle "Hide Mature Content" nas [configurações de usuário](/Dispatcharr-Docs/system/#users)
     * Hidden - Alterne para excluir um canal de todas as saídas (HDHR, M3U, EPG, XC) sem excluí-lo
 * Exclua um canal clicando no ícone <i data-lucide="square-minus" style="color: red; width: 18px;"></i> "Delete channel" correspondente sob a coluna "Actions"

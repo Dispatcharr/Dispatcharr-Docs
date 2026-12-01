@@ -167,7 +167,7 @@ Por padrão, o Dispatcharr é executado no modo all-in-one (AIO) com Redis e Pos
 
 ### Configuração TLS
 
-Implantações modulares suportam criptografia TLS para conexões entre o Dispatcharr e serviços externos de Redis/PostgreSQL. Consulte [Segurança de Conexão](/Dispatcharr-Docs/advanced/#connection-security) na seção Avançado para detalhes de configuração.
+Implantações modulares suportam criptografia TLS para conexões entre o Dispatcharr e serviços externos de Redis/PostgreSQL. Consulte [Segurança de Conexão](connection-security.md) na seção Avançado para detalhes de configuração.
 
 ---
 
@@ -178,3 +178,10 @@ Abra seu navegador e acesse:
 [http://localhost:9191](http://localhost:9191/)
 
 Substitua `localhost` pelo endereço IP do seu servidor se estiver acessando remotamente.
+
+!!! note "Mapeando uma porta diferente no host? Defina `DISPATCHARR_PORT` para corresponder"
+    Se você alterar o lado esquerdo do mapeamento `ports:` no arquivo compose acima para algo diferente de `9191:9191` (por exemplo, `80:9191` ou `8080:9191`) e **não** estiver executando um [proxy reverso](reverse-proxies.md) na frente do Dispatcharr, defina também `DISPATCHARR_PORT` com o mesmo valor em ambos os lados (`8080:8080` com `DISPATCHARR_PORT=8080`).
+
+    Sem um proxy reverso, o Dispatcharr não tem como saber em qual porta o cliente realmente o acessou e usa por padrão a porta que vê internamente, que é `9191`, a menos que `DISPATCHARR_PORT` indique o contrário. Esse valor é incorporado em todas as URLs que o Dispatcharr gera para si mesmo: logos de canais, endpoints M3U e XMLTV, pôsteres de VOD e links de catch-up. Se a porta do host e a porta interna não coincidirem, essas URLs apontarão para uma porta onde nada está escutando fora do contêiner, e imagens, playlists e reprodução falharão silenciosamente.
+
+    Se você usar um proxy reverso, ele já encaminha o host e a porta reais automaticamente, e `DISPATCHARR_PORT` não é necessária.
