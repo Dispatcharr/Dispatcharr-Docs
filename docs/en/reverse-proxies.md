@@ -125,20 +125,25 @@ As written, the internet can reach the Xtream Codes API (`player_api.php`, `pane
         #   /live|/movie|/series/{user}/{pass}/...  live and VOD
         #   /timeshift/{user}/{pass}/...            catch-up, path form
         #   /streaming/timeshift.php                catch-up, query form
-        # These stream from Dispatcharr directly; an XC client never needs
-        # the /proxy/ routes in block 4.
+        #   /proxy/hls/{token}/index.m3u8           HLS playlist
+        #   /proxy/hls/{token}/{seq}.ts             HLS segments
+        # TS and MP4 stream from the /live/ URL directly. A .m3u8 request
+        # is answered with a redirect to /proxy/hls/{token}/, a per-session
+        # token minted only after the XC login succeeds, so only those two
+        # exact shapes are published. Every other /proxy/ route stays
+        # behind block 4 or block 6.
         # ---------------------------------------------------------------
-        location ~ ^/(?:(?:live|movie|series)/[^/]+/[^/]+/|timeshift/[^/]+/[^/]+/[^/]+/[^/]+/|streaming/timeshift\.php(?:/|$)) {
+        location ~ ^/(?:(?:live|movie|series)/[^/]+/[^/]+/|timeshift/[^/]+/[^/]+/[^/]+/[^/]+/|streaming/timeshift\.php(?:/|$)|proxy/hls/[^/]+/(?:index\.m3u8|\d+\.ts)$) {
             allow all;
 
             proxy_pass http://dispatcharr;
 
-            # Buffering off so nginx does not sit on stream data. The
-            # timeouts are idle gaps against Dispatcharr, not a total
-            # stream length: each resets whenever either side moves a
-            # byte. A paused client is a different timer (send_timeout,
-            # left at nginx's default) and is decided inside
-            # Dispatcharr's own nginx, not here.
+        # Buffering off so nginx does not sit on stream data. The
+        # timeouts are idle gaps against Dispatcharr, not a total
+        # stream length: each resets whenever either side moves a
+        # byte. A paused client is a different timer (send_timeout,
+        # left at nginx's default) and is decided inside
+        # Dispatcharr's own nginx, not here.
             proxy_buffering         off;
             proxy_request_buffering off;
             proxy_read_timeout      3600s;
