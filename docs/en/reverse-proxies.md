@@ -138,12 +138,12 @@ As written, the internet can reach the Xtream Codes API (`player_api.php`, `pane
 
             proxy_pass http://dispatcharr;
 
-        # Buffering off so nginx does not sit on stream data. The
-        # timeouts are idle gaps against Dispatcharr, not a total
-        # stream length: each resets whenever either side moves a
-        # byte. A paused client is a different timer (send_timeout,
-        # left at nginx's default) and is decided inside
-        # Dispatcharr's own nginx, not here.
+            # Buffering off so nginx does not sit on stream data. The
+            # timeouts are idle gaps against Dispatcharr, not a total
+            # stream length: each resets whenever either side moves a
+            # byte. A paused client is a different timer (send_timeout,
+            # left at nginx's default) and is decided inside
+            # Dispatcharr's own nginx, not here.
             proxy_buffering         off;
             proxy_request_buffering off;
             proxy_read_timeout      3600s;
