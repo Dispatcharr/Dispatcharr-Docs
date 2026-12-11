@@ -125,10 +125,15 @@ As written, the internet can reach the Xtream Codes API (`player_api.php`, `pane
         #   /live|/movie|/series/{user}/{pass}/...  live and VOD
         #   /timeshift/{user}/{pass}/...            catch-up, path form
         #   /streaming/timeshift.php                catch-up, query form
-        # These stream from Dispatcharr directly; an XC client never needs
-        # the /proxy/ routes in block 4.
+        #   /proxy/hls/{token}/index.m3u8           HLS playlist
+        #   /proxy/hls/{token}/{seq}.ts             HLS segments
+        # TS and MP4 stream from the /live/ URL directly. A .m3u8 request
+        # is answered with a redirect to /proxy/hls/{token}/, a per-session
+        # token minted only after the XC login succeeds, so only those two
+        # exact shapes are published. Every other /proxy/ route stays
+        # behind block 4 or block 6.
         # ---------------------------------------------------------------
-        location ~ ^/(?:(?:live|movie|series)/[^/]+/[^/]+/|timeshift/[^/]+/[^/]+/[^/]+/[^/]+/|streaming/timeshift\.php(?:/|$)) {
+        location ~ ^/(?:(?:live|movie|series)/[^/]+/[^/]+/|timeshift/[^/]+/[^/]+/[^/]+/[^/]+/|streaming/timeshift\.php(?:/|$)|proxy/hls/[^/]+/(?:index\.m3u8|\d+\.ts)$) {
             allow all;
 
             proxy_pass http://dispatcharr;
@@ -423,78 +428,77 @@ Follow these steps to setup access to Dispatcharr through Nginx Proxy Manager.  
 HTTPS config example (XC and /api/ paths only, Web UI not exposed, credentials redacted from logs).
 
 ??? example "Example (click to see)"
+    ```caddyfile
+        {
+                log {
+                        output file /data/caddy/logs/caddy.log
+                        level INFO
+                }
+                servers {
+                        protocols h1 h2
+                        timeouts {
+                                read_header 10s
+                        }
+                }
+        }
 
-```caddyfile
-    {
-            log {
-                    output file /data/caddy/logs/caddy.log
-                    level INFO
-            }
-            servers {
-                    protocols h1 h2
-                    timeouts {
-                            read_header 10s
-                    }
-            }
-    }
+        example.domain.com {
+                encode zstd gzip
 
-    example.domain.com {
-            encode zstd gzip
+                log {
+                        output file /data/caddy/logs/caddy.log
+                        level INFO
+                        format filter {
+                                wrap json
+                                request>headers>X-Api-Key replace REDACTED
+                                request>uri regexp (?i)api_?key=[^&]+ api_key=REDACTED
+                                request>uri regexp password=[^&]+ password=REDACTED
+                                request>uri regexp ^/(live|movie|series)/[^/]+/[^/]+/ /$1/REDACTED/REDACTED/
+                                request>uri regexp ^/timeshift/[^/]+/[^/]+/ /timeshift/REDACTED/REDACTED/
+                                request>uri regexp ^/[^/]+/[^/]+/([0-9]+(\.\w+)?)$ /REDACTED/REDACTED/$1
+                        }
+                }
 
-            log {
-                    output file /data/caddy/logs/caddy.log
-                    level INFO
-                    format filter {
-                            wrap json
-                            request>headers>X-Api-Key replace REDACTED
-                            request>uri regexp (?i)api_?key=[^&]+ api_key=REDACTED
-                            request>uri regexp password=[^&]+ password=REDACTED
-                            request>uri regexp ^/(live|movie|series)/[^/]+/[^/]+/ /$1/REDACTED/REDACTED/
-                            request>uri regexp ^/timeshift/[^/]+/[^/]+/ /timeshift/REDACTED/REDACTED/
-                            request>uri regexp ^/[^/]+/[^/]+/([0-9]+(\.\w+)?)$ /REDACTED/REDACTED/$1
-                    }
-            }
+                tls {
+                        protocols tls1.2 tls1.3
+                }
 
-            tls {
-                    protocols tls1.2 tls1.3
-            }
+                header {
+                        -Server
+                        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+                        X-Content-Type-Options "nosniff"
+                        X-Frame-Options "SAMEORIGIN"
+                        Referrer-Policy "no-referrer"
+                        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+                        Content-Security-Policy "default-src 'none'; frame-ancestors 'none';"
+                }
 
-            header {
-                    -Server
-                    Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
-                    X-Content-Type-Options "nosniff"
-                    X-Frame-Options "SAMEORIGIN"
-                    Referrer-Policy "no-referrer"
-                    Permissions-Policy "camera=(), microphone=(), geolocation=()"
-                    Content-Security-Policy "default-src 'none'; frame-ancestors 'none';"
-            }
+                @iptv {
+                        # Caddy Regex for Dispatcharr /api/ Paths (non-XC)
+                        #path_regexp ^(?:/api/(?:accounts/(?:token/(?:refresh/)?|users/(?:me/)?)|core/(?:version|settings)/|channels/(?:channels/(?:[^/]+/(?:streams/)?)?|groups/|profiles/(?:[^/]+/)?|logos/[^/]+/cache/|summary/|recordings/(?:[^/]+/(?:(?:file|stop|comskip)/)?)?|series-rules/(?:evaluate/)?)|epg/(?:grid|current-programs|epgdata|sources)/|epg/programs/(?:[^/]+/(?:poster/?)?)?|m3u/accounts/|vod/(?:categories/|vodlogos/[^/]+/cache/?|movies/(?:[^/]+/(?:(?:providers|provider-info|image)/?)?)?|series/(?:[^/]+/(?:(?:providers|provider-info|episodes|image)/?)?)?|episodes/(?:[^/]+/image/?)?)|proxy/hls/sessions/(?:[^/]+/)?|catchup/sessions/(?:[^/]+/(?:position/)?)?)|/proxy/hls/[^/]+/(?:index\.m3u8|[^/]+\.ts))$
+                        # Caddy Regex for Dispatcharr /api/ and XC Paths
+                        path_regexp ^(?:/api/(?:accounts/(?:token/(?:refresh/)?|users/(?:me/)?)|core/(?:version|settings)/|channels/(?:channels/(?:[^/]+/(?:streams/)?)?|groups/|profiles/(?:[^/]+/)?|logos/[^/]+/cache/|summary/|recordings/(?:[^/]+/(?:(?:file|stop|comskip)/)?)?|series-rules/(?:evaluate/)?)|epg/(?:grid|current-programs|epgdata|sources)/|epg/programs/(?:[^/]+/(?:poster/?)?)?|m3u/accounts/|vod/(?:categories/|vodlogos/[^/]+/cache/?|movies/(?:[^/]+/(?:(?:providers|provider-info|image)/?)?)?|series/(?:[^/]+/(?:(?:providers|provider-info|episodes|image)/?)?)?|episodes/(?:[^/]+/image/?)?)|proxy/hls/sessions/(?:[^/]+/)?|catchup/sessions/(?:[^/]+/(?:position/)?)?)|/player_api\.php|/xmltv\.php|/streaming/timeshift\.php|/timeshift/.*|/proxy/(?:ts/stream|vod/(?:movie|episode))/.*|/proxy/catchup/.*|/proxy/hls/[^/]+/(?:index\.m3u8|[^/]+\.ts)|/(?:live|movie|series)/[^/]+/.*|/[^/]+/[^/]+/[0-9]+(?:\.[^/.]+)?)$
+                }
 
-            @iptv {
-                    # Caddy Regex for Dispatcharr /api/ Paths (non-XC)
-                    #path_regexp ^(?:/api/(?:accounts/(?:token/(?:refresh/)?|users/(?:me/)?)|core/(?:version|settings)/|channels/(?:channels/(?:[^/]+/(?:streams/)?)?|groups/|profiles/(?:[^/]+/)?|logos/[^/]+/cache/|summary/|recordings/(?:[^/]+/(?:(?:file|stop|comskip)/)?)?|series-rules/(?:evaluate/)?)|epg/(?:grid|current-programs|epgdata|sources)/|epg/programs/(?:[^/]+/(?:poster/?)?)?|m3u/accounts/|vod/(?:categories/|vodlogos/[^/]+/cache/?|movies/(?:[^/]+/(?:(?:providers|provider-info|image)/?)?)?|series/(?:[^/]+/(?:(?:providers|provider-info|episodes|image)/?)?)?|episodes/(?:[^/]+/image/?)?)|proxy/hls/sessions/(?:[^/]+/)?|catchup/sessions/(?:[^/]+/(?:position/)?)?)|/proxy/hls/[^/]+/(?:index\.m3u8|[^/]+\.ts))$
-                    # Caddy Regex for Dispatcharr /api/ and XC Paths
-                    path_regexp ^(?:/api/(?:accounts/(?:token/(?:refresh/)?|users/(?:me/)?)|core/(?:version|settings)/|channels/(?:channels/(?:[^/]+/(?:streams/)?)?|groups/|profiles/(?:[^/]+/)?|logos/[^/]+/cache/|summary/|recordings/(?:[^/]+/(?:(?:file|stop|comskip)/)?)?|series-rules/(?:evaluate/)?)|epg/(?:grid|current-programs|epgdata|sources)/|epg/programs/(?:[^/]+/(?:poster/?)?)?|m3u/accounts/|vod/(?:categories/|vodlogos/[^/]+/cache/?|movies/(?:[^/]+/(?:(?:providers|provider-info|image)/?)?)?|series/(?:[^/]+/(?:(?:providers|provider-info|episodes|image)/?)?)?|episodes/(?:[^/]+/image/?)?)|proxy/hls/sessions/(?:[^/]+/)?|catchup/sessions/(?:[^/]+/(?:position/)?)?)|/player_api\.php|/xmltv\.php|/streaming/timeshift\.php|/timeshift/.*|/proxy/(?:ts/stream|vod/(?:movie|episode))/.*|/proxy/catchup/.*|/proxy/hls/[^/]+/(?:index\.m3u8|[^/]+\.ts)|/(?:live|movie|series)/[^/]+/.*|/[^/]+/[^/]+/[0-9]+(?:\.[^/.]+)?)$
-            }
+                handle @iptv {
+                        reverse_proxy X.X.X.X:9191 {
+                                header_up X-Real-IP {remote_host}
+                                header_up Host {host}
 
-            handle @iptv {
-                    reverse_proxy X.X.X.X:9191 {
-                            header_up X-Real-IP {remote_host}
-                            header_up Host {host}
+                                transport http {
+                                        versions 1.1 2
+                                        read_timeout 3600s
+                                        write_timeout 3600s
+                                }
+                        }
+                }
 
-                            transport http {
-                                    versions 1.1 2
-                                    read_timeout 3600s
-                                    write_timeout 3600s
-                            }
-                    }
-            }
-
-            handle {
-                    log_name view
-                    respond "Forbidden" 403
-            }
-    }
-```
+                handle {
+                        log_name view
+                        respond "Forbidden" 403
+                }
+        }
+    ```
 
 ## Changing the dispatcharr port
 !!! note "Just want a different port, not a reverse proxy?"
