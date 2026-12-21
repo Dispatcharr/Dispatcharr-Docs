@@ -24,6 +24,7 @@ Dispatcharr is deployed using the following `docker-compose.yml`:
 
 !!! note
     Include `- DISPATCHARR_SAFE_MODE=true` under environment variables and recreate the container to disable plugins and automatic M3U/EPG refreshes without changing saved settings:
+    
     * The sidebar shows when safe mode is active
     * Manual refreshes remain available
     * For modular deployments, set the variable on both web and Celery
