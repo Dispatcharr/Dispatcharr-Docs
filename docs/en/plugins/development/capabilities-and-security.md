@@ -56,7 +56,7 @@ Declare only the capabilities your plugin needs. A capability is a disclosure to
 
 ## Capability acknowledgement
 
-Before a plugin with new effective capabilities can be enabled, an administrator must acknowledge them in the Dispatcharr interface. A managed-plugin update that adds capabilities requires acknowledgement again.
+Before a plugin with new effective capabilities can be enabled, an administrator must acknowledge them in the Dispatcharr interface. A managed-plugin update that adds capabilities requires acknowledgement again. The same approval applies when a repository installation replaces an existing plugin and requests capabilities not previously acknowledged for it.
 
 Acknowledgement is an administrative approval step. It is not the same as runtime enforcement. Manifest version 2 or later runtime checks use the capabilities declared by the plugin, not the acknowledgement record.
 

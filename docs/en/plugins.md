@@ -25,6 +25,8 @@ When removing a plugin with saved data, Dispatcharr asks whether to keep that da
 
 Files uploaded through plugin settings survive updates and follow the keep-or-delete data choice when removing a plugin. Older uploads are not moved automatically and may need to be uploaded again after an update.
 
+If a plugin prevents normal startup, [safe mode](installation.md#docker-compose) temporarily disables plugins without changing their saved settings. Safe mode also pauses automatic M3U and EPG refreshes.
+
 ## Find Plugins
 
 Open **Find Plugins** to browse available plugins from configured repositories. The official Dispatcharr plugin repository is configured by default.

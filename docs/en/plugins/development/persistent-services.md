@@ -38,6 +38,6 @@ If a service exits unexpectedly or raises, Dispatcharr releases its leadership a
 
 Leadership can change during worker restarts or Redis failures. Hooks must be idempotent, tolerate a new leader taking over, and safely handle a brief overlap between leaders.
 
-If the Redis client is unavailable, the fallback can elect a leader in every process. A Redis command failure instead causes lease acquisition or renewal to fail. Design services to tolerate overlapping leaders and release external resources promptly.
+Persistent services require Redis for leadership. If Redis is unavailable, lease acquisition or renewal fails, and a running leader stops its service when it detects lease loss. Services can resume after Redis recovers. Continue to design for brief overlap and release external resources promptly.
 
 See [Plugin manifest and capabilities](capabilities-and-security.md) for capability requirements.

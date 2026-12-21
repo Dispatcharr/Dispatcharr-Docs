@@ -47,4 +47,4 @@ For example, after copying a plugin directory, call the reload endpoint before l
 | `POST /api/plugins/plugins/<key>/enabled/` | Enable or disable using `{"enabled": true}` or `false`. |
 | `DELETE /api/plugins/plugins/<key>/delete/` | Uninstall a plugin. |
 
-Running an action for a disabled plugin returns HTTP 403. When uninstalling a plugin with nonempty saved data, a request without a choice returns HTTP 409 and `data_confirmation_required: true`. Retry with a JSON body containing `{"data_action": "keep"}` or `{"data_action": "delete"}`. Empty data directories are removed automatically.
+The plugin list omits saved `settings` for non-admin users. Running an action for a disabled plugin returns HTTP 403. When uninstalling a plugin with nonempty saved data, a request without a choice returns HTTP 409 and `data_confirmation_required: true`. Retry with a JSON body containing `{"data_action": "keep"}` or `{"data_action": "delete"}`. Empty data directories are removed automatically.

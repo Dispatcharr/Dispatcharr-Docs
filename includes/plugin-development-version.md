@@ -1,4 +1,4 @@
 !!! info "Documentation version"
-    Last updated against Dispatcharr v0.34.1, commit [`7448c4ad`](https://github.com/Dispatcharr/Dispatcharr/commit/7448c4ad4e39256c3a810db12fc674ee52147617).
+    Last reviewed against Dispatcharr commit [`6e9e7420`](https://github.com/Dispatcharr/Dispatcharr/commit/6e9e7420ae6b6780472b11fd3d7a2a9bf1bdd832).
 
     Changes made after this commit, including unreleased changes, may not yet be reflected in these pages.
