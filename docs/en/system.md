@@ -78,6 +78,7 @@ Drag and drop to reorder the sidebar navigation items, or click the <i data-luci
 * Default Output Format - Container format used when proxying streams. MPEG-TS is broadly compatible with media players and devices; fMP4 has better support for modern codecs like AV1 and is preferred by some newer clients. HLS serves a segmented playlist for native Apple players and web playback.
 * HDHR Default Output Profile - An output profile that is applied to all HDHR stream URLs by default (can be overwridden by modifying the HDHR output URL). When cleared, streams are served as-is (pass-through)
 * HDHR Default Output Format - Override Default Output Format for HDHR stream URLs. Most HDHR clients expect MPEG-TS
+* HDHR Tuner Count - Tuner count reported to HDHR clients in discover.json. Auto calculates it from your M3U profiles and custom streams. This does not limit actual connections
 * M3U Hash Key - Set how to hash your M3U. This affects the Stale stream cleanup.
     * The default setting hashes on URL. Available options include:
         * Name
@@ -95,6 +96,15 @@ Drag and drop to reorder the sidebar navigation items, or click the <i data-luci
 Each proxy setting affects all stream profiles with the exception of redirect
 
 * Buffering Timeout - Maximum time (in seconds) to wait for buffering before switching streams
+* Advanced stream analysis
+    * When enabled, buffering detection follows how far the incoming stream falls behind realtime, so slowdowns during playback can be detected instead of relying only on FFmpeg's lifetime speed
+    * Buffering is reported when New Client Buffer has been empty for 1 second, and brief empty moments are ignored. Buffering Timeout still controls failover while buffering continues
+    * New clients join by stream time behind the live edge, so the join position matches New Client Buffer. Playback starts on a video keyframe when one is available
+    * Channel startup waits for stream-time buffer before the channel is ready. Stream Ready Minimum Buffer (default 2 seconds) must fill first, and Stream Ready Buffer Wait (default 3 seconds) limits how long startup then waits for the full New Client Buffer
+    * When enabled, Buffering Speed colors the Current Speed badge: green within 2% of that threshold, orange from 5% to 2% below it, and red farther below
+    * The live card shows a buffer budget badge: green above half, orange down to empty, and red at 0
+    * When disabled, buffering detection and joining new clients keep the previous behavior
+    * When Advanced stream analysis measures the provider's initial burst, channel stream advanced stats show Join prebuffer under Technical, as seconds of media ahead of realtime in that burst
 * Buffering Speed - Speed threshold below which buffering is detected (1.0 = normal speed)
 * Channel Shutdown Delay - Delay in seconds after the last viewer disconnects before the channel is stopped
 * New Client Buffer (seconds) - Seconds of received buffer to start behind live when a new client connects (0 = start at live). Note: this is chunk receive time, not video duration
@@ -218,7 +228,7 @@ In the context of IPTV, a user agent is a string of text that identifies the cli
 
 * Add your own User-Agent by clicking the "<i data-lucide="square-plus" style="color: White; width: 18px;"></i> Add User-Agent" button on the Settings page
     * Name - a name for your user-agent
-    * User-Agent - The text to include for your user-agent string
+    * User-Agent - The text to include for your user-agent string. Optionally use {rand} as a placeholder for a random string per upstream connection
     * Description - (Optional) a description of the user-agent for your own use
 
 ### Network Access

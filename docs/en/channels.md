@@ -66,6 +66,10 @@ From the channels page you can create and manage all added channels, streams, an
                     Channel display names are not modified. These settings only affect the matching algorithm. To modify channel names, use the [bulk editor](/Dispatcharr-Docs/channels/#bulk-editor)
 
         * "<i data-lucide="settings" style="color: white; width: 18px;"></i> Edit Groups" to open the Group Manager
+            * "<i data-lucide="square-plus" style="color: light-blue; width: 18px;"></i> Add Group" to create a new group
+            * "<i data-lucide="grip-vertical" style="color: light-blue; width: 18px;"></i> Reorder Groups" to drag groups into the order you want. Channel numbers will not change
+            * "<i data-lucide="trash" style="color: white; width: 18px;"></i> Cleanup Unused" to delete unused groups (groups with no channels or streams)
+            * "<i data-lucide="funnel" style="color: white; width: 18px;"></i> Filter Groups" to choose which groups to display in the group manager
         
     * Click the <i data-lucide="list-plus" style="color: RoyalBlue; width: 18px;"></i> "Add to channel" icon under the Streams Actions column to add that stream to the selected channels
 
